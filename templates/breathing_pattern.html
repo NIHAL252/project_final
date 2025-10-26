@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breathing Pattern Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles_breathing.css') }}">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <a href="/">Home</a>
+            <a href="/respiration">Respiratory Rate Comparison</a>
+            <a href="/educational">Educational Mode</a>
+            <a href="/breathing_pattern">Breathing Pattern Detection</a>
+        </div>
+        <h1>Breathing Pattern Detection</h1>
+        <p>Input your breathing parameters to detect the type of breathing pattern you are following.</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Enter Breathing Parameters</h2>
+            <form id="breathing-form">
+                <label for="breathsPerMinute">Breaths per Minute:</label>
+                <input type="number" id="breathsPerMinute" name="breathsPerMinute" required>
+                
+                <label for="inhaleDuration">Inhale Duration (seconds):</label>
+                <input type="number" id="inhaleDuration" name="inhaleDuration" required>
+
+                <label for="holdDuration">Hold Duration (seconds):</label>
+                <input type="number" id="holdDuration" name="holdDuration" required>
+
+                <label for="exhaleDuration">Exhale Duration (seconds):</label>
+                <input type="number" id="exhaleDuration" name="exhaleDuration" required>
+
+                <button type="submit">Classify Breathing</button>
+            </form>
+        </section>
+
+        <section id="result-section" style="display:none;">
+            <h3>Breathing Pattern: <span id="breathing-type"></span></h3>
+            <p id="breathing-description"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; Cambridge Institute of Technology, ISE</p>
+    </footer>
+
+    <script>
+        // Event listener for form submission
+        document.getElementById("breathing-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            // Get user input values
+            const breathsPerMinute = parseInt(document.getElementById("breathsPerMinute").value);
+            const inhaleDuration = parseInt(document.getElementById("inhaleDuration").value);
+            const holdDuration = parseInt(document.getElementById("holdDuration").value);
+            const exhaleDuration = parseInt(document.getElementById("exhaleDuration").value);
+
+            // Classify the breathing pattern
+            const classificationResult = classifyBreathing(breathsPerMinute, inhaleDuration, holdDuration, exhaleDuration);
+
+            // Display the result and description
+            document.getElementById("breathing-type").textContent = classificationResult.type;
+            document.getElementById("breathing-description").textContent = classificationResult.description;
+            document.getElementById("result-section").style.display = "block";
+        });
+
+        // Function to classify breathing pattern
+        function classifyBreathing(breathsPerMinute, inhaleDuration, holdDuration, exhaleDuration) {
+    let breathingType = "";
+    let description = "";
+
+    // Normal Breathing
+    if (breathsPerMinute >= 12 && breathsPerMinute <= 20 && inhaleDuration <= 4 && exhaleDuration <= 4) {
+        breathingType = "Normal Breathing";
+        description = "Normal breathing is when the rate of breathing is moderate (12-20 breaths per minute), with a balanced inhale and exhale duration. It is typical during rest or light activities.";
+    }
+    // Deep Breathing
+    else if (breathsPerMinute < 12 && inhaleDuration > 5 && exhaleDuration > 5) {
+        breathingType = "Deep Breathing";
+        description = "Deep breathing involves slow, controlled breaths with longer durations for inhale and exhale. It is used for relaxation and stress reduction, often practiced during meditation or deep relaxation techniques.";
+    }
+    // Box Breathing
+    else if (inhaleDuration === exhaleDuration && holdDuration === inhaleDuration) {
+        breathingType = "Box Breathing";
+        description = "Box breathing, also known as square breathing, involves equal durations for inhale, hold, and exhale. It is used to promote calmness, improve concentration, and reduce stress.";
+    }
+    // Shallow Breathing
+    else if (breathsPerMinute > 20) {
+        breathingType = "Shallow Breathing";
+        description = "Shallow breathing is characterized by rapid, short breaths. It usually occurs when a person is anxious, stressed, or during physical exertion.";
+    }
+    // Diaphragmatic Breathing
+    else if (inhaleDuration > 3 && exhaleDuration > 5) {
+        breathingType = "Diaphragmatic Breathing";
+        description = "Diaphragmatic breathing (or belly breathing) involves deep breaths that engage the diaphragm, resulting in the expansion of the abdomen. This type of breathing promotes relaxation and optimal lung function.";
+    }
+    // Unknown Pattern
+    else {
+        breathingType = "Unknown Pattern";
+        description = "The provided parameters do not match a known breathing pattern. Please check your inputs.";
+    }
+
+    return { type: breathingType, description: description };
+}
+
+
+    </script>
+</body>
+</html>
