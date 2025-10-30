@@ -3,62 +3,136 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Respiratory Rate Comparison</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles_resp.css') }}">
+    <title>Respiratory Rate Comparison - Real-Time Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles_resp_modern.css') }}">
 </head>
 <body>
+    <div class="particles-bg"></div>
     <!-- Navbar -->
-    <div class="navbar">
-        <a href="/">Home</a>
-        <a href="/respiration">Respiratory Rate Comparison</a>
-        <a href="/educational">Educational Mode</a>
-    </div>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/">Home</a>
+            <a href="/respiration">Respiratory Analysis</a>
+            <a href="/breathing_pattern">Pattern Detection</a>
+            <a href="/educational">Educational Mode</a>
+        </div>
+    </nav>
 
-    <!-- Hero Section -->
-    <div class="hero">
-        <h1>Respiratory Rate Comparison</h1>
-        <h2>Real vs Synthetic Respiratory Signals</h2>
+    <!-- Hero Banner -->
+    <div class="hero-banner">
+        <div class="hero-content">
+            <div class="hero-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <h1>Respiratory Rate Comparison</h1>
+            <h2>Real vs Synthetic Respiratory Signals Analysis</h2>
+        </div>
     </div>
 
     <!-- Main Content -->
-    <div class="centered-content">
-        <!-- Plot Container -->
-        <div class="plot-container">
-            <h3>Real Respiratory Signal vs Synthetic Respiratory Signal</h3>
-            <img src="{{ url_for('static', filename=plots) }}" alt="Comparison Plot" class="plot">
-            <h2>Synthetic Respiratory Signal</h2>
-            <img src="{{ url_for('static', filename=synthetic_plot) }}" alt="Synthetic Signal Plot" class="plot">
+    <div class="main-container">
+        <!-- Plot Cards -->
+        <div class="plot-card">
+            <h3><i class="fas fa-wave-square"></i> Real vs Synthetic Respiratory Signals</h3>
+            <img src="{{ url_for('static', filename=plots) }}" alt="Comparison Plot" class="plot-image">
+        </div>
+
+        <div class="plot-card">
+            <h3><i class="fas fa-brain"></i> AI-Generated Synthetic Respiratory Signal</h3>
+            <img src="{{ url_for('static', filename=synthetic_plot) }}" alt="Synthetic Signal Plot" class="plot-image">
         </div>
 
         <!-- Results Section -->
-        <div class="results">
-            <h3>Real Respiratory Rate: <span class="rate">{{ real_resp_rate }} bpm</span></h3>
-            <h3>Synthetic Respiratory Rate: <span class="rate">{{ synthetic_resp_rate }} bpm</span></h3>
-            <h3>Mean Absolute Error: <span class="error-rate">{{ mae }}</span></h3>
-            <h3>Respiration Rate Error: <span class="error-rate">{{ resp_rate_error }}%</span></h3>
+        <div class="plot-card">
+            <h3><i class="fas fa-chart-bar"></i> Analysis Results</h3>
+            <div class="results-grid">
+                <div class="result-card">
+                    <i class="fas fa-heartbeat"></i>
+                    <div class="result-label">Real Respiratory Rate</div>
+                    <div class="result-value">{{ real_resp_rate }}</div>
+                    <div class="result-unit">breaths per minute</div>
+                </div>
+                <div class="result-card">
+                    <i class="fas fa-robot"></i>
+                    <div class="result-label">Synthetic Respiratory Rate</div>
+                    <div class="result-value">{{ synthetic_resp_rate }}</div>
+                    <div class="result-unit">breaths per minute</div>
+                </div>
+                <div class="result-card">
+                    <i class="fas fa-calculator"></i>
+                    <div class="result-label">Mean Absolute Error</div>
+                    <div class="result-value error-rate">{{ mae }}</div>
+                    <div class="result-unit">accuracy metric</div>
+                </div>
+                <div class="result-card">
+                    <i class="fas fa-percent"></i>
+                    <div class="result-label">Respiration Rate Error</div>
+                    <div class="result-value error-rate">{{ resp_rate_error }}%</div>
+                    <div class="result-unit">error percentage</div>
+                </div>
+            </div>
         </div>
 
         <!-- Breathing Pattern Section -->
-        <button onclick="document.getElementById('breathing-pattern').style.display = 'block';" class="btn-show-pattern">
-            Show Breathing Pattern
-        </button>
+        <div class="pattern-section">
+            <button onclick="togglePattern()" class="pattern-btn">
+                <i class="fas fa-wind"></i>
+                <span>View Breathing Pattern</span>
+            </button>
 
-        <div id="breathing-pattern" class="breathing-pattern">
-            <h3>Breathing Pattern: {{ breathing_pattern }}</h3>
+            <div id="breathing-pattern" class="pattern-result">
+                <i class="fas fa-check-circle"></i>
+                <h3>{{ breathing_pattern }}</h3>
+                <p>Your current breathing pattern has been successfully classified</p>
+            </div>
         </div>
 
         {% if breathing_pattern == "Invalid signal detected" %}
-        <div class="error-message">
-            <p>No valid respiratory signal detected. Please try again.</p>
+        <div class="error-alert">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p>No valid respiratory signal detected. Please ensure proper sensor placement and try again.</p>
         </div>
         {% endif %}
 
-        <a href="/exercise" class="btn-home">Breathing Exercises</a>
+        <!-- Action Button -->
+        <div style="text-align: center;">
+            <a href="/exercise" class="action-btn">
+                <i class="fas fa-dumbbell"></i>
+                <span>Try Breathing Exercises</span>
+            </a>
+        </div>
     </div>
 
     <!-- Footer -->
     <footer class="footer">
-        <p>&copy; Cambridge Institute of Technology, ISE</p>
+        <p>&copy; 2025 Cambridge Institute of Technology, ISE Department | Respiratory Health Analysis System</p>
     </footer>
+
+    <script>
+        function togglePattern() {
+            const patternDiv = document.getElementById('breathing-pattern');
+            if (patternDiv.style.display === 'block') {
+                patternDiv.style.display = 'none';
+            } else {
+                patternDiv.style.display = 'block';
+            }
+        }
+
+        // Animate result cards on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const resultCards = document.querySelectorAll('.result-card');
+            resultCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease-out';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
 </body>
 </html>

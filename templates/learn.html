@@ -1,89 +1,577 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Learn More - Respiratory Health Analysis</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
+    :root {
+      --primary-color: #667eea;
+      --secondary-color: #764ba2;
+      --accent-color: #f093fb;
+      --success-color: #4ade80;
+      --text-dark: #1a202c;
+      --text-light: #718096;
+      --bg-light: #f7fafc;
+      --white: #ffffff;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background-color: #f5f5f5;
-      font-family: Arial, sans-serif;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: var(--text-dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding-bottom: 4rem;
     }
 
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      padding: 1rem 0;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .navbar a {
+      color: var(--text-dark);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 25px;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .navbar a:hover {
+      color: var(--primary-color);
+      background: rgba(102, 126, 234, 0.1);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 8rem 2rem 3rem;
+      text-align: center;
+      color: var(--white);
+    }
+
+    .hero-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Main Container */
     .container {
-      margin-top: 50px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
     }
 
-    .card {
-      border-radius: 12px;
-      box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+    /* Content Grid */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
     }
 
-    .card-header {
-      background-color: #28a745;
-      color: white;
-      font-size: 1.4rem;
-      font-weight: bold;
-      border-top-left-radius: 12px;
-      border-top-right-radius: 12px;
+    .content-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      animation: fadeInUp 0.6s ease-out;
     }
 
-    .btn-custom {
-      background-color: #28a745;
-      color: white;
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    .btn-custom:hover {
-      background-color: #218838;
-      color: #fff;
+    .content-card h2 {
+      color: var(--primary-color);
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .content-card h2 i {
+      font-size: 2.5rem;
+    }
+
+    .content-card p {
+      color: var(--text-light);
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Benefits Grid */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .benefit-item {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+      padding: 1.5rem;
+      border-radius: 15px;
+      border-left: 4px solid var(--primary-color);
+      transition: var(--transition);
+    }
+
+    .benefit-item:hover {
+      transform: translateX(10px);
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .benefit-item i {
+      color: var(--primary-color);
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .benefit-item h4 {
+      color: var(--text-dark);
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .benefit-item p {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    /* Feature List */
+    .feature-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .feature-list li {
+      padding: 1rem 1.5rem;
+      margin-bottom: 0.75rem;
+      background: var(--bg-light);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: var(--transition);
+    }
+
+    .feature-list li:hover {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+      transform: translateX(5px);
+    }
+
+    .feature-list li i {
+      color: var(--success-color);
+      font-size: 1.5rem;
+    }
+
+    .feature-list li b {
+      color: var(--text-dark);
+    }
+
+    /* Video Container */
+    .video-container {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      margin: 2rem auto;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+      background: var(--text-dark);
+    }
+
+    .video-container video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .video-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .video-container:hover .video-overlay {
+      opacity: 1;
+    }
+
+    .video-overlay i {
+      font-size: 4rem;
+      color: var(--white);
+    }
+
+    /* Action Buttons */
+    .action-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 50px;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--primary-color);
+      border: 2px solid var(--primary-color);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-color);
+      color: var(--white);
+      transform: translateY(-3px);
+    }
+
+    /* Process Steps */
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .step {
+      text-align: center;
+      padding: 2rem;
+      background: var(--bg-light);
+      border-radius: 15px;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .step:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .step-number {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      margin: 0 auto 1rem;
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    .step h4 {
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .step p {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .content-card {
+        padding: 2rem;
+      }
+
+      .content-card h2 {
+        font-size: 1.5rem;
+      }
+
+      .benefits-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
     }
   </style>
 </head>
-
 <body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/">Home</a>
+      <a href="/respiration">Respiratory Analysis</a>
+      <a href="/breathing_pattern">Pattern Detection</a>
+      <a href="/educational">Educational Mode</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="hero-icon">
+      <i class="fas fa-heartbeat"></i>
+    </div>
+    <h1>Learn About Respiratory Health</h1>
+    <p>Understanding the importance of breathing and how our AI-powered system helps monitor your respiratory wellness</p>
+  </div>
+
+  <!-- Main Content -->
   <div class="container">
-    <div class="card">
-      <div class="card-header text-center">
-        Learn More About Respiratory Health
+    <div class="content-grid">
+      <!-- Introduction Card -->
+      <div class="content-card">
+        <h2>
+          <i class="fas fa-lungs"></i>
+          Why Respiratory Health Matters
+        </h2>
+        <p>
+          Breathing is one of the most essential processes of human life. Every cell in your body depends on oxygen to function properly. Monitoring respiratory health can help in early detection of lung and heart-related conditions, enabling timely interventions and better health outcomes.
+        </p>
+
+        <div class="benefits-grid">
+          <div class="benefit-item">
+            <i class="fas fa-stethoscope"></i>
+            <h4>Early Detection</h4>
+            <p>Identify respiratory issues before they become serious</p>
+          </div>
+          <div class="benefit-item">
+            <i class="fas fa-chart-line"></i>
+            <h4>Track Progress</h4>
+            <p>Monitor improvements in breathing patterns over time</p>
+          </div>
+          <div class="benefit-item">
+            <i class="fas fa-shield-virus"></i>
+            <h4>Prevent Diseases</h4>
+            <p>Reduce risk of respiratory complications</p>
+          </div>
+          <div class="benefit-item">
+            <i class="fas fa-heart"></i>
+            <h4>Overall Wellness</h4>
+            <p>Better breathing leads to improved quality of life</p>
+          </div>
+        </div>
       </div>
-      <div class="card-body">
-        <p>
-          Breathing is one of the most essential processes of human life.
-          Monitoring respiratory health can help in early detection of lung and heart-related conditions.
-        </p>
-        <h5>Why Analyze Respiratory Patterns?</h5>
-        <ul>
-          <li>Identify irregular breathing (apnea, shallow breathing, rapid breathing)</li>
-          <li>Monitor the effectiveness of physical exercise</li>
-          <li>Track stress and relaxation levels</li>
-          <li>Assist in detecting early symptoms of respiratory diseases</li>
+
+      <!-- Why Analyze Card -->
+      <div class="content-card">
+        <h2>
+          <i class="fas fa-search-plus"></i>
+          Why Analyze Respiratory Patterns?
+        </h2>
+        <ul class="feature-list">
+          <li>
+            <i class="fas fa-check-circle"></i>
+            <span><b>Identify Irregular Breathing:</b> Detect apnea, shallow breathing, rapid breathing, and other abnormalities</span>
+          </li>
+          <li>
+            <i class="fas fa-check-circle"></i>
+            <span><b>Monitor Exercise Effectiveness:</b> Track how physical activities impact your breathing performance</span>
+          </li>
+          <li>
+            <i class="fas fa-check-circle"></i>
+            <span><b>Track Stress Levels:</b> Understand the relationship between breathing patterns and mental well-being</span>
+          </li>
+          <li>
+            <i class="fas fa-check-circle"></i>
+            <span><b>Early Disease Detection:</b> Assist in identifying early symptoms of respiratory diseases like COPD and asthma</span>
+          </li>
         </ul>
-        <h5>How Our System Works</h5>
+      </div>
+
+      <!-- How System Works Card -->
+      <div class="content-card">
+        <h2>
+          <i class="fas fa-cogs"></i>
+          How Our System Works
+        </h2>
         <p>
-          Our system records respiratory signals in real-time, applies filtering techniques,
-          and detects breathing cycles using advanced algorithms. It calculates:
+          Our advanced system uses Photoplethysmography (PPG) signals combined with CycleGAN neural networks to provide accurate respiratory monitoring without invasive equipment.
         </p>
-        <ul>
-          <li><b>Respiration Rate</b> (breaths per minute)</li>
-          <li><b>Breathing Pattern</b> (slow, normal, fast)</li>
-          <li><b>Comparison</b> of real vs synthetic signals</li>
+
+        <div class="process-steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <h4>Signal Capture</h4>
+            <p>PPG sensors capture blood flow variations</p>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <h4>AI Processing</h4>
+            <p>CycleGAN analyzes and reconstructs respiratory signals</p>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <h4>Real-Time Analysis</h4>
+            <p>Advanced algorithms detect breathing patterns</p>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <h4>Results</h4>
+            <p>Get instant respiratory rate and pattern classification</p>
+          </div>
+        </div>
+
+        <h3 style="color: var(--text-dark); margin: 2rem 0 1rem;">System Capabilities</h3>
+        <ul class="feature-list">
+          <li>
+            <i class="fas fa-tachometer-alt"></i>
+            <span><b>Respiration Rate:</b> Accurate measurement in breaths per minute</span>
+          </li>
+          <li>
+            <i class="fas fa-wave-square"></i>
+            <span><b>Breathing Pattern:</b> Classification as slow, normal, or fast</span>
+          </li>
+          <li>
+            <i class="fas fa-balance-scale"></i>
+            <span><b>Signal Comparison:</b> Real vs synthetic respiratory signals analysis</span>
+          </li>
         </ul>
-        <div class="text-center">
-          <video width="560" height="315" controls autoplay muted loop>
+      </div>
+
+      <!-- Video Demo Card -->
+      <div class="content-card">
+        <h2>
+          <i class="fas fa-play-circle"></i>
+          System Demo Video
+        </h2>
+        <p style="text-align: center;">
+          Watch how our respiratory health analysis system works in real-time
+        </p>
+        <div class="video-container">
+          <video controls muted loop>
             <source src="{{ url_for('static', filename='video/DemoVideo.mp4') }}" type="video/mp4">
             Your browser does not support the video tag.
           </video>
+          <div class="video-overlay">
+            <i class="fas fa-play"></i>
+          </div>
         </div>
+      </div>
 
-        <div class="text-center mt-4">
-          <a href="/" class="btn btn-custom">Back to Home</a>
-          <a href="/respiration" class="btn btn-primary">See Live Comparison</a>
+      <!-- CTA Card -->
+      <div class="content-card" style="text-align: center; background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));">
+        <h2 style="justify-content: center;">
+          <i class="fas fa-rocket"></i>
+          Ready to Get Started?
+        </h2>
+        <p>
+          Experience the power of AI-driven respiratory monitoring and take control of your breathing health today!
+        </p>
+        <div class="action-buttons">
+          <a href="/" class="btn btn-secondary">
+            <i class="fas fa-home"></i>
+            <span>Back to Home</span>
+          </a>
+          <a href="/respiration" class="btn btn-primary">
+            <i class="fas fa-chart-line"></i>
+            <span>Start Analysis</span>
+          </a>
         </div>
       </div>
     </div>
   </div>
 </body>
-
 </html>

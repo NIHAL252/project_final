@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Breathing Exercises</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles_exercise.css') }}">
+    <title>Breathing Exercises - Guided Wellness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles_exercise_modern.css') }}">
 </head>
 <body>
     
@@ -15,123 +17,243 @@
             Your browser does not support the video tag.
         </video>
     </div>
-    <!-- Main Content -->
-    <header>
-        <div class="navbar">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
             <a href="/">Home</a>
-            <a href="/respiration">Respiratory Rate Comparison</a>
+            <a href="/respiration">Respiratory Analysis</a>
+            <a href="/breathing_pattern">Pattern Detection</a>
             <a href="/educational">Educational Mode</a>
         </div>
-        <div>
-            <h1>Breathing Exercises</h1>
-        <p>Follow these breathing exercises to optimize your breathing rate</p>
+    </nav>
+
+    <!-- Header -->
+    <header>
+        <div class="header-icon">
+            <i class="fas fa-dumbbell"></i>
         </div>
-        
+        <h1>Guided Breathing Exercises</h1>
+        <p>Follow these scientifically-designed breathing exercises to optimize your respiratory rate and improve overall wellness</p>
     </header>
 
+    <!-- Main Content -->
     <main>
-        <!-- Deep Breathing -->
-        <section class="exercise" id="deep-breathing">
-            <h2>1. Deep Breathing</h2>
-            <p>Deep breathing is most effective when the respiration rate exceeds 20-25 breaths per minute, helping to slow the rate down to 6-10 breaths per minute, which promotes relaxation and reduces stress.</p>
-            <p>Inhale deeply through your nose, hold for a few seconds, and exhale slowly through your mouth. Repeat several times.</p>
-            <button class="action-btn" onclick="startExercise('deep')">Start Exercise</button>
-            <div class="animation" id="deep-animation">
-                <div class="action" id="deep-inhale">Inhale</div>
-                <div class="action" id="deep-hold">Hold</div>
-                <div class="action" id="deep-exhale">Exhale</div>
+        <!-- Deep Breathing Exercise -->
+        <article class="exercise-card">
+            <h2>
+                <i class="fas fa-spa"></i>
+                Deep Breathing Exercise
+            </h2>
+            <div class="exercise-info">
+                <p><strong>Best for:</strong> When your respiration rate exceeds 20-25 breaths per minute</p>
+                <p><strong>Target rate:</strong> Slows breathing to 6-10 breaths per minute</p>
+                <p><strong>Benefits:</strong> Promotes deep relaxation, reduces stress and anxiety, improves oxygen flow</p>
             </div>
-        </section>
-
-        <!-- Box Breathing -->
-        <section class="exercise" id="box-breathing">
-            <h2>2. Box Breathing</h2>
-            <p>Box breathing is especially helpful when the respiration rate is elevated, often above 20 breaths per minute. It helps slow the rate to around 4-5 breaths per minute, enhancing calmness, focus, and stress reduction.</p>
-            <p>Inhale for 4 seconds, hold for 4 seconds, exhale for 4 seconds, and hold for 4 seconds. Repeat several times.</p>
-            <button class="action-btn" onclick="startExercise('box')">Start Exercise</button>
-            <div class="animation" id="box-animation">
-                <div class="action" id="box-inhale">Inhale</div>
-                <div class="action" id="box-hold">Hold</div>
-                <div class="action" id="box-exhale">Exhale</div>
+            <p><strong>Instructions:</strong> Inhale deeply through your nose for 4 seconds, hold for 4 seconds, then exhale slowly through your mouth for 6 seconds. This exercise engages your diaphragm and promotes full lung expansion.</p>
+            
+            <button class="action-btn" onclick="startExercise('deep')" id="deep-btn">
+                <i class="fas fa-play"></i>
+                <span>Start Deep Breathing</span>
+            </button>
+            
+            <div class="animation-container" id="deep-animation">
+                <div class="breathing-circle">
+                    <div class="circle-timer" id="deep-timer"></div>
+                </div>
+                <div class="phase-indicator">
+                    <span class="phase-text phase-inhale-text" id="deep-inhale">
+                        <i class="fas fa-arrow-down"></i> Inhale
+                    </span>
+                    <span class="phase-text phase-hold-text" id="deep-hold">
+                        <i class="fas fa-pause"></i> Hold
+                    </span>
+                    <span class="phase-text phase-exhale-text" id="deep-exhale">
+                        <i class="fas fa-arrow-up"></i> Exhale
+                    </span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar" id="deep-progress"></div>
+                </div>
             </div>
-        </section>
 
+            <div class="instructions">
+                <h3><i class="fas fa-lightbulb"></i> Tips for Best Results</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Find a quiet, comfortable space</li>
+                    <li><i class="fas fa-check-circle"></i> Sit or lie down in a relaxed position</li>
+                    <li><i class="fas fa-check-circle"></i> Focus on your breath movement</li>
+                    <li><i class="fas fa-check-circle"></i> Practice for 5-10 minutes daily</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- Box Breathing Exercise -->
+        <article class="exercise-card">
+            <h2>
+                <i class="fas fa-square"></i>
+                Box Breathing Exercise
+            </h2>
+            <div class="exercise-info">
+                <p><strong>Best for:</strong> When respiration rate is elevated above 20 breaths per minute</p>
+                <p><strong>Target rate:</strong> Slows breathing to 4-5 breaths per minute</p>
+                <p><strong>Benefits:</strong> Enhances calmness, improves focus and concentration, reduces stress</p>
+            </div>
+            <p><strong>Instructions:</strong> Inhale for 4 seconds, hold for 4 seconds, exhale for 4 seconds, hold for 4 seconds. This equal-interval technique creates a balanced, calming rhythm that's used by athletes and military personnel.</p>
+            
+            <button class="action-btn" onclick="startExercise('box')" id="box-btn">
+                <i class="fas fa-play"></i>
+                <span>Start Box Breathing</span>
+            </button>
+            
+            <div class="animation-container" id="box-animation">
+                <div class="breathing-circle">
+                    <div class="circle-timer" id="box-timer"></div>
+                </div>
+                <div class="phase-indicator">
+                    <span class="phase-text phase-inhale-text" id="box-inhale">
+                        <i class="fas fa-arrow-down"></i> Inhale
+                    </span>
+                    <span class="phase-text phase-hold-text" id="box-hold">
+                        <i class="fas fa-pause"></i> Hold
+                    </span>
+                    <span class="phase-text phase-exhale-text" id="box-exhale">
+                        <i class="fas fa-arrow-up"></i> Exhale
+                    </span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar" id="box-progress"></div>
+                </div>
+            </div>
+
+            <div class="instructions">
+                <h3><i class="fas fa-lightbulb"></i> Tips for Best Results</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Maintain equal timing for all phases</li>
+                    <li><i class="fas fa-check-circle"></i> Keep your attention on counting</li>
+                    <li><i class="fas fa-check-circle"></i> Practice before stressful situations</li>
+                    <li><i class="fas fa-check-circle"></i> Use whenever you need to center yourself</li>
+                </ul>
+            </div>
+        </article>
     </main>
 
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Cambridge Institute of Technology, ISE Department | Breathing Wellness Program</p>
+    </footer>
+
     <script>
-        let isExerciseActive = false; // Flag to check if any exercise is active
+        let isExerciseActive = false;
 
-// Show content after 3 seconds of video
-window.onload = function() {
-    const introVideo = document.getElementById('intro-video');
-    const introVideoContainer = document.getElementById('intro-video-container');
-    
-    // Wait for 3 seconds and hide the video
-    setTimeout(() => {
-        introVideoContainer.style.display = 'none'; // Hide video container
-        document.body.classList.add('show-content'); // Show the main content
-    }, 3000); // 3 seconds
-};
+        // Show content after 3 seconds of video
+        window.onload = function() {
+            const introVideo = document.getElementById('intro-video');
+            const introVideoContainer = document.getElementById('intro-video-container');
+            
+            setTimeout(() => {
+                introVideoContainer.style.display = 'none';
+                document.body.classList.add('show-content');
+            }, 3000);
+        };
 
-function startExercise(exerciseType) {
-    if (isExerciseActive) return; // Do nothing if an exercise is already active
-    
-    isExerciseActive = true; // Set the flag to true to indicate that an exercise is running
+        function startExercise(exerciseType) {
+            if (isExerciseActive) return;
+            
+            isExerciseActive = true;
 
-    // Disable all buttons
-    const allButtons = document.querySelectorAll('.action-btn');
-    allButtons.forEach(button => button.disabled = true);
+            // Disable all buttons
+            const allButtons = document.querySelectorAll('.action-btn');
+            allButtons.forEach(button => button.disabled = true);
 
-    let inhaleTime, holdTime, exhaleTime;
+            // Define timings based on exercise type
+            let inhaleTime, holdTime, exhaleTime;
+            if (exerciseType === 'deep') {
+                inhaleTime = 4;
+                holdTime = 4;
+                exhaleTime = 6;
+            } else if (exerciseType === 'box') {
+                inhaleTime = 4;
+                holdTime = 4;
+                exhaleTime = 4;
+            }
 
-    // Define the timings based on the exercise type
-    if (exerciseType === 'deep') {
-        inhaleTime = 4;
-        holdTime = 4;
-        exhaleTime = 6;
-    } else if (exerciseType === 'box') {
-        inhaleTime = 4;
-        holdTime = 4;
-        exhaleTime = 4;
-    } else if (exerciseType === 'fourSevenEight') {
-        inhaleTime = 4;
-        holdTime = 7;
-        exhaleTime = 8;
-    }
+            // Get elements
+            const animationContainer = document.getElementById(exerciseType + '-animation');
+            const circle = animationContainer.querySelector('.breathing-circle');
+            const timer = document.getElementById(exerciseType + '-timer');
+            const inhaleElement = document.getElementById(exerciseType + '-inhale');
+            const holdElement = document.getElementById(exerciseType + '-hold');
+            const exhaleElement = document.getElementById(exerciseType + '-exhale');
+            const progressBar = document.getElementById(exerciseType + '-progress');
+            const button = document.getElementById(exerciseType + '-btn');
 
-    // Get the elements related to the exercise type
-    const inhaleElement = document.getElementById(exerciseType + '-inhale');
-    const holdElement = document.getElementById(exerciseType + '-hold');
-    const exhaleElement = document.getElementById(exerciseType + '-exhale');
-    const animationContainer = document.getElementById(exerciseType + '-animation');
-    const exerciseSection = document.getElementById(exerciseType + '-breathing');
+            // Show animation container
+            animationContainer.classList.add('active');
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Exercise in Progress...</span>';
 
-    // Show the animation container
-    animationContainer.style.display = 'block';
+            const totalTime = inhaleTime + holdTime + exhaleTime;
+            let elapsed = 0;
 
-    // Function to animate each action (Inhale, Hold, Exhale)
-    function animateAction(element, time, color) {
-        element.style.opacity = 1;
-        element.style.color = color;
-        setTimeout(() => {
-            element.style.opacity = 0;
-        }, time * 1000);
-    }
+            // Progress bar update
+            const progressInterval = setInterval(() => {
+                elapsed += 0.1;
+                const progress = (elapsed / totalTime) * 100;
+                progressBar.style.width = progress + '%';
+                
+                if (elapsed >= totalTime) {
+                    clearInterval(progressInterval);
+                }
+            }, 100);
 
-    // Start animating each phase in sequence
-    animateAction(inhaleElement, inhaleTime, 'green'); // Inhale in green
-    setTimeout(() => animateAction(holdElement, holdTime, 'orange'), inhaleTime * 1000); // Hold in orange
-    setTimeout(() => animateAction(exhaleElement, exhaleTime, 'red'), (inhaleTime + holdTime) * 1000); // Exhale in red
+            // Countdown timer function
+            function countdown(duration, callback) {
+                let remaining = duration;
+                timer.textContent = remaining;
+                
+                const countInterval = setInterval(() => {
+                    remaining--;
+                    if (remaining > 0) {
+                        timer.textContent = remaining;
+                    } else {
+                        clearInterval(countInterval);
+                        timer.textContent = '';
+                        if (callback) callback();
+                    }
+                }, 1000);
+            }
 
-    // Hide the animation container after the exercise completes and re-enable the buttons
-    setTimeout(() => {
-        animationContainer.style.display = 'none';
-        exerciseSection.style.transform = 'scale(1)';
-        isExerciseActive = false; // Set the flag to false
-        allButtons.forEach(button => button.disabled = false); // Re-enable all buttons
-    }, (inhaleTime + holdTime + exhaleTime) * 1000);
-}
-
+            // Phase 1: Inhale
+            inhaleElement.classList.add('active');
+            circle.className = 'breathing-circle phase-inhale';
+            countdown(inhaleTime, () => {
+                inhaleElement.classList.remove('active');
+                
+                // Phase 2: Hold
+                holdElement.classList.add('active');
+                circle.className = 'breathing-circle phase-hold';
+                countdown(holdTime, () => {
+                    holdElement.classList.remove('active');
+                    
+                    // Phase 3: Exhale
+                    exhaleElement.classList.add('active');
+                    circle.className = 'breathing-circle phase-exhale';
+                    countdown(exhaleTime, () => {
+                        exhaleElement.classList.remove('active');
+                        
+                        // Complete exercise
+                        setTimeout(() => {
+                            animationContainer.classList.remove('active');
+                            circle.className = 'breathing-circle';
+                            progressBar.style.width = '0';
+                            isExerciseActive = false;
+                            allButtons.forEach(btn => btn.disabled = false);
+                            button.innerHTML = '<i class="fas fa-play"></i><span>Start ' + 
+                                (exerciseType === 'deep' ? 'Deep' : 'Box') + ' Breathing</span>';
+                        }, 500);
+                    });
+                });
+            });
+        }
     </script>
 </body>
 </html>

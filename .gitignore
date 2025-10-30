@@ -1,0 +1,51 @@
+# Python Virtual Environments
+venv/
+env/
+.venv/
+myenv/
+ENV/
+.env
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Models & Weights
+*.pth
+*.h5
+*.pkl
+*.model
+*.weights
+*.ckpt
+
+# Datasets & Data
+datasets/
+data/
+bidmc_csv/
+DATA_DIR/
+
+# Generated Files
+generated/
+outputs/
+plots/
+temp_for_zip/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Zip files
+*.zip
+
+# Large images (if needed, use Git LFS)
+# *.png
+# *.jpg

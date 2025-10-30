@@ -3,48 +3,216 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home Page - Respiratory Analysis</title>
+    <title>Respiratory Health Analysis - Advanced AI-Powered Monitoring</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles_.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
+    <!-- Particle Background -->
+    <div class="particles" id="particles"></div>
+
     <!-- Navigation Bar -->
-    <div class="navbar">
-        <a href="/">Home</a>
-        <a href="/respiration">Respiratory Rate Comparison</a>
-        <a href="/breathing_pattern">Breathing Pattern Detection</a>
-        <a href="/educational">Educational Mode</a>
-    </div>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-lungs"></i>
+                <span>RespiHealth</span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="/" class="nav-link active">Home</a>
+                <a href="/respiration" class="nav-link">Analysis</a>
+                <a href="/breathing_pattern" class="nav-link">Detection</a>
+                <a href="/educational" class="nav-link">Learn</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
 
-
-    <!-- Hero Section with Background Image -->
-    <div class="hero-section">
+    <!-- Hero Section with Animated Background -->
+    <section class="hero-section" id="hero">
+        <div class="hero-spotlight"></div>
         <div class="hero-overlay">
-            <div class="hero-text">
-                <h1>Welcome to Respiratory Health Analysis</h1>
-                <p>Explore the science of breathing and discover how our system tracks respiratory patterns in real-time.</p>
-                <div class="cta-buttons">
-                    <a href="/learn" class="cta-button">Learn More</a>
-                    <a href="/respiration" class="cta-button">Start Comparison</a>
+            <div class="hero-content">
+                <h1 class="hero-title animate-fade-in">Welcome to Respiratory Health Analysis</h1>
+                <p class="hero-subtitle animate-fade-in-delay">Explore the science of breathing and discover how our AI-powered system tracks respiratory patterns in real-time with unprecedented accuracy.</p>
+                <div class="cta-buttons animate-fade-in-delay-2">
+                    <a href="/learn" class="cta-button primary">
+                        <span>Learn More</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="/respiration" class="cta-button secondary">
+                        <span>Start Analysis</span>
+                        <i class="fas fa-chart-line"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-scroll-indicator">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-heartbeat stat-icon"></i>
+                    <h3 class="stat-number" data-target="98">0</h3>
+                    <p class="stat-label">% Accuracy</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock stat-icon"></i>
+                    <h3 class="stat-number" data-target="24">0</h3>
+                    <p class="stat-label">Real-Time Monitoring</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-brain stat-icon"></i>
+                    <h3 class="stat-number" data-target="100">0</h3>
+                    <p class="stat-label">% AI-Powered</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-shield-alt stat-icon"></i>
+                    <h3 class="stat-number" data-target="100">0</h3>
+                    <p class="stat-label">% Non-Invasive</p>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- Featured Information Section -->
-    <div class="featured-info">
-        <div class="info-item">
-            <h3>Real-Time Respiratory Analysis</h3>
-            <p>Track your breathing patterns and understand your respiratory health with cutting-edge technology.</p>
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Advanced Features</h2>
+                <p class="section-subtitle">Cutting-edge technology for comprehensive respiratory health monitoring</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-wave-square"></i>
+                    </div>
+                    <h3>Real-Time Analysis</h3>
+                    <p>Track your breathing patterns and understand your respiratory health with cutting-edge AI technology powered by CycleGAN.</p>
+                    <a href="/respiration" class="feature-link">
+                        Explore <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Educational Mode</h3>
+                    <p>Learn about the science of Photoplethysmography (PPG) and how it is used to monitor vital health metrics non-invasively.</p>
+                    <a href="/educational" class="feature-link">
+                        Learn More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <h3>Breathing Patterns</h3>
+                    <p>Detect and classify different breathing patterns including normal, deep, shallow, and box breathing techniques.</p>
+                    <a href="/breathing_pattern" class="feature-link">
+                        Try Now <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Guided Exercises</h3>
+                    <p>Access personalized breathing exercises designed to optimize your respiratory rate and improve overall wellness.</p>
+                    <a href="/exercise" class="feature-link">
+                        Start Exercise <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
         </div>
-        <div class="info-item">
-            <h3>Educational Mode</h3>
-            <p>Learn about the science of Photoplethysmography (PPG) and how it is used to monitor vital health metrics.</p>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-subtitle">Our sophisticated three-step process</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-number">1</div>
+                    <div class="timeline-content">
+                        <h3>Data Capture</h3>
+                        <p>Our system captures PPG signals non-invasively using advanced optical sensors</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">2</div>
+                    <div class="timeline-content">
+                        <h3>AI Processing</h3>
+                        <p>CycleGAN neural network processes signals to generate accurate respiratory data</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">3</div>
+                    <div class="timeline-content">
+                        <h3>Real-Time Results</h3>
+                        <p>Get instant analysis with respiratory rate, patterns, and health recommendations</p>
+                    </div>
+                </div>
+            </div>
         </div>
-    </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Monitor Your Respiratory Health?</h2>
+                <p>Start your journey towards better breathing and improved wellness today</p>
+                <a href="/respiration" class="cta-button-large">
+                    Get Started Now <i class="fas fa-rocket"></i>
+                </a>
+            </div>
+        </div>
+    </section>
 
     <!-- Footer Section -->
-    <div class="footer">
-        <p>&copy; Major Project ISE group. All Rights Reserved.</p>
-    </div>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-lungs"></i>
+                        <span>RespiHealth</span>
+                    </div>
+                    <p>Advanced respiratory health monitoring powered by AI</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/respiration">Analysis</a></li>
+                        <li><a href="/breathing_pattern">Detection</a></li>
+                        <li><a href="/educational">Learn</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Cambridge Institute of Technology</p>
+                    <p>K R Puram, Bangalore</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Major Project ISE Group. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html>

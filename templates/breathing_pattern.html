@@ -3,49 +3,118 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Breathing Pattern Detection</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles_breathing.css') }}">
+    <title>Breathing Pattern Detection - AI-Powered Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles_breathing_modern.css') }}">
 </head>
 <body>
-    <header>
-        <div class="navbar">
+    <div class="animated-bg"></div>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
             <a href="/">Home</a>
-            <a href="/respiration">Respiratory Rate Comparison</a>
+            <a href="/respiration">Respiratory Analysis</a>
+            <a href="/breathing_pattern">Pattern Detection</a>
             <a href="/educational">Educational Mode</a>
-            <a href="/breathing_pattern">Breathing Pattern Detection</a>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header>
+        <div class="header-icon">
+            <i class="fas fa-wind"></i>
         </div>
         <h1>Breathing Pattern Detection</h1>
-        <p>Input your breathing parameters to detect the type of breathing pattern you are following.</p>
+        <p>Input your breathing parameters to detect and classify your breathing pattern using advanced AI algorithms</p>
     </header>
 
+    <!-- Main Content -->
     <main>
-        <section>
-            <h2>Enter Breathing Parameters</h2>
-            <form id="breathing-form">
-                <label for="breathsPerMinute">Breaths per Minute:</label>
-                <input type="number" id="breathsPerMinute" name="breathsPerMinute" required>
+        <!-- Form Section -->
+        <section class="form-section">
+            <h2 class="section-title">
+                <i class="fas fa-sliders-h"></i>
+                Enter Breathing Parameters
+            </h2>
+            <form id="breathing-form" class="form-grid">
+                <div class="form-group">
+                    <label for="breathsPerMinute">
+                        <i class="fas fa-tachometer-alt"></i>
+                        Breaths per Minute
+                    </label>
+                    <input type="number" id="breathsPerMinute" name="breathsPerMinute" placeholder="e.g., 15" min="1" max="60" required>
+                </div>
                 
-                <label for="inhaleDuration">Inhale Duration (seconds):</label>
-                <input type="number" id="inhaleDuration" name="inhaleDuration" required>
+                <div class="form-group">
+                    <label for="inhaleDuration">
+                        <i class="fas fa-arrow-down"></i>
+                        Inhale Duration (seconds)
+                    </label>
+                    <input type="number" id="inhaleDuration" name="inhaleDuration" placeholder="e.g., 3" min="1" max="20" required>
+                </div>
 
-                <label for="holdDuration">Hold Duration (seconds):</label>
-                <input type="number" id="holdDuration" name="holdDuration" required>
+                <div class="form-group">
+                    <label for="holdDuration">
+                        <i class="fas fa-pause"></i>
+                        Hold Duration (seconds)
+                    </label>
+                    <input type="number" id="holdDuration" name="holdDuration" placeholder="e.g., 0" min="0" max="20" required>
+                </div>
 
-                <label for="exhaleDuration">Exhale Duration (seconds):</label>
-                <input type="number" id="exhaleDuration" name="exhaleDuration" required>
+                <div class="form-group">
+                    <label for="exhaleDuration">
+                        <i class="fas fa-arrow-up"></i>
+                        Exhale Duration (seconds)
+                    </label>
+                    <input type="number" id="exhaleDuration" name="exhaleDuration" placeholder="e.g., 4" min="1" max="20" required>
+                </div>
 
-                <button type="submit">Classify Breathing</button>
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-brain"></i>
+                    <span>Classify Breathing Pattern</span>
+                </button>
             </form>
         </section>
 
-        <section id="result-section" style="display:none;">
-            <h3>Breathing Pattern: <span id="breathing-type"></span></h3>
-            <p id="breathing-description"></p>
+        <!-- Result Section -->
+        <section id="result-section" class="result-section">
+            <div class="result-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Your Breathing Pattern</h3>
+            <div id="breathing-type" class="breathing-type"></div>
+            <div id="breathing-description" class="breathing-description"></div>
         </section>
+
+        <!-- Pattern Info Cards -->
+        <div class="pattern-info-grid">
+            <div class="pattern-info-card">
+                <i class="fas fa-heartbeat"></i>
+                <h4>Normal Breathing</h4>
+                <p>12-20 breaths/min with balanced inhale and exhale during rest or light activities</p>
+            </div>
+            <div class="pattern-info-card">
+                <i class="fas fa-spa"></i>
+                <h4>Deep Breathing</h4>
+                <p>Slow, controlled breaths for relaxation and stress reduction during meditation</p>
+            </div>
+            <div class="pattern-info-card">
+                <i class="fas fa-square"></i>
+                <h4>Box Breathing</h4>
+                <p>Equal durations for inhale, hold, and exhale to promote calmness and focus</p>
+            </div>
+            <div class="pattern-info-card">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h4>Shallow Breathing</h4>
+                <p>Rapid, short breaths usually occurring during anxiety or physical exertion</p>
+            </div>
+        </div>
     </main>
 
+    <!-- Footer -->
     <footer>
-        <p>&copy; Cambridge Institute of Technology, ISE</p>
+        <p>&copy; 2025 Cambridge Institute of Technology, ISE Department | Breathing Pattern Analysis</p>
     </footer>
 
     <script>
