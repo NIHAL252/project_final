@@ -49,3 +49,21 @@ Thumbs.db
 # Large images (if needed, use Git LFS)
 # *.png
 # *.jpg
+
+# Virtual environments
+venv/
+.venv/
+myenv/
+
+# Python cache
+__pycache__/
+
+# Large/binary files
+*.mp4
+*.dll
+*.lib
+*.exe
+*.bin
+*.pt
+*.pth
+
